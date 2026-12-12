@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/layout}">
+<head>
+    <title th:text="${formTitle}">Sản phẩm</title>
+</head>
+<body>
+<main layout:fragment="content" class="container">
+    <a class="back-link" th:href="@{/products}">← Danh sách sản phẩm</a>
+    <div class="page-heading">
+        <h1 th:text="${formTitle}">Sản phẩm</h1>
+    </div>
+
+    <p class="notice" role="status" th:if="${success}" th:text="${success}"></p>
+    <form method="post" enctype="multipart/form-data" th:object="${product}" class="form-panel"
+          th:action="${product.id == null} ? @{/products/create} : @{/products/edit/{id}(id=${product.id})}">
+        <div class="field">
+            <label for="name">Tên sản phẩm</label>
+            <input type="text" th:field="*{name}" maxlength="200" required>
+            <p class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+        </div>
+        <div class="two-fields">
+            <div class="field">
+                <label for="price">Giá</label>
+                <input type="number" th:field="*{price}" min="0" step="0.01" required>
+                <p class="error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></p>
+            </div>
+            <div class="field">
+                <label for="quantity">Số lượng</label>
+                <input type="number" th:field="*{quantity}" min="0" step="1" required>
+                <p class="error" th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}"></p>
+            </div>
+        </div>
+        <div class="field">
+            <label for="description">Mô tả</label>
+            <textarea rows="4" th:field="*{description}" maxlength="1000"></textarea>
+            <p class="error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></p>
+        </div>
+
+        <div class="field">
+            <label for="imageFiles" th:text="${product.id == null} ? 'Ảnh sản phẩm' : 'Thêm ảnh mới'">Ảnh sản phẩm</label>
+            <input type="file" id="imageFiles" name="imageFiles" multiple accept="image/jpeg,image/png,image/gif"
+                   aria-describedby="image-help">
+            <small id="image-help">Có thể chọn nhiều ảnh JPG, PNG hoặc GIF. Tối đa 5 MB mỗi ảnh và 10 MB mỗi lần gửi.</small>
+            <p class="error" th:if="${#fields.hasErrors('imageFiles')}" th:errors="*{imageFiles}"></p>
+        </div>
+        <div class="actions">
+            <button type="submit" class="button primary">Lưu sản phẩm</button>
+            <a class="button secondary" th:href="@{/products}">Hủy</a>
+        </div>
+    </form>
+
+    <section class="form-panel gallery-panel" th:if="${!#lists.isEmpty(product.images)}">
+        <h2>Hình ảnh hiện tại</h2>
+        <div class="gallery">
+            <figure class="gallery-image" th:each="image, row : ${product.images}">
+                <img class="preview" th:src="@{/uploads/products/{file}(file=${image.imageUrl})}"
+                     th:alt="|${product.name}, ảnh ${row.count}|">
+                <figcaption th:text="${image.primary} ? 'Ảnh chính' : |Ảnh ${row.count}|"></figcaption>
+                <form method="post" th:action="@{/products/image/delete/{id}(id=${image.id})}"
+                      onsubmit="return confirm('Bạn có chắc muốn xóa ảnh này?')">
+                    <button type="submit" class="button danger">Xóa ảnh</button>
+                </form>
+            </figure>
+        </div>
+    </section>
+</main>
+</body>
+</html>

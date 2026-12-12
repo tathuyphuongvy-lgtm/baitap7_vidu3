@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/layout}">
+<head><title>Ảnh tải lên quá lớn</title></head>
+<body>
+<main layout:fragment="content" class="container">
+    <h1>Ảnh tải lên quá lớn</h1>
+    <p>Chọn ảnh tối đa 5 MB mỗi tệp và tối đa 10 MB cho mỗi lần gửi biểu mẫu.</p>
+    <a class="button secondary" th:href="@{/products}" onclick="history.back(); return false;">Quay lại biểu mẫu</a>
+</main>
+</body>
+</html>

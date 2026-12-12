@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title layout:title-pattern="$CONTENT_TITLE · Product Manager">Product Manager</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" th:href="@{/products}">Product Manager</a>
+        <span>Ví dụ 3</span>
+    </div>
+</header>
+<main class="container" layout:fragment="content"></main>
+<footer class="site-footer">
+    <div class="container">Nguyễn Hữu Vinh · MSSV 24110066</div>
+</footer>
+</body>
+</html>
